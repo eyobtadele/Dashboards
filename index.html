@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gerji FHC Project Dashboard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f172a',
+                        cardBg: '#1e293b',
+                        cardBorder: '#334155'
+                    },
+                    borderRadius: {
+                        '2xl': '16px',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        
+        .glass-card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .clickable-card:active {
+            transform: scale(0.96);
+            background-color: #334155;
+        }
+
+        /* SVG Progress Ring Styles */
+        .progress-ring {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* View Transitions */
+        .view-section {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .hidden-view {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            transform: translateX(20px);
+        }
+        .active-view {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            transform: translateX(0);
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="antialiased pb-10 min-h-screen relative">
+
+    <!-- ================= MAIN VIEW ================= -->
+    <div id="main-view" class="view-section active-view max-w-md mx-auto w-full px-4 pt-6 space-y-6">
+        
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-4">
+            <div>
+                <p class="text-sm text-emerald-400 font-semibold tracking-wider uppercase mb-1">Portfolio Overview</p>
+                <h1 class="text-2xl font-bold tracking-tight">Gerji FHC Project</h1>
+            </div>
+            <div class="h-12 w-12 rounded-full bg-slate-700 flex items-center justify-center border-2 border-emerald-500 overflow-hidden">
+                <img src="https://api.dicebear.com/7.x/initials/svg?seed=FHC&backgroundColor=10b981" alt="Profile" class="w-full h-full object-cover">
+            </div>
+        </header>
+
+        <p class="text-slate-400 text-sm mb-2">Select a project sector to view detailed analytics, financials, and reports.</p>
+
+        <!-- 1. Apartments Card -->
+        <div onclick="openDetail('apartments')" class="glass-card clickable-card rounded-2xl p-5 cursor-pointer relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
+            <div class="flex justify-between items-center mb-3">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                        <i class="fas fa-building text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Apartments</h2>
+                        <p class="text-xs text-slate-400">10 Blocks • Phase 1</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-slate-500"></i>
+            </div>
+            <div class="w-full bg-slate-700 rounded-full h-2 mt-4">
+                <div class="bg-blue-500 h-2 rounded-full" style="width: 75%"></div>
+            </div>
+            <div class="flex justify-between text-xs mt-2 text-slate-400">
+                <span>Progress</span>
+                <span class="text-blue-400 font-bold">75%</span>
+            </div>
+        </div>
+
+        <!-- 2. Sky Villas Card -->
+        <div onclick="openDetail('skyVillas')" class="glass-card clickable-card rounded-2xl p-5 cursor-pointer relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
+            <div class="flex justify-between items-center mb-3">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                        <i class="fas fa-home text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Sky Villas</h2>
+                        <p class="text-xs text-slate-400">6 Blocks • Premium</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-slate-500"></i>
+            </div>
+            <div class="w-full bg-slate-700 rounded-full h-2 mt-4">
+                <div class="bg-amber-500 h-2 rounded-full" style="width: 42%"></div>
+            </div>
+            <div class="flex justify-between text-xs mt-2 text-slate-400">
+                <span>Progress</span>
+                <span class="text-amber-400 font-bold">42%</span>
+            </div>
+        </div>
+
+        <!-- 3. Amenities Card -->
+        <div onclick="openDetail('amenities')" class="glass-card clickable-card rounded-2xl p-5 cursor-pointer relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full -mr-10 -mt-10 blur-xl"></div>
+            <div class="flex justify-between items-center mb-3">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i class="fas fa-tree-city text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Amenities</h2>
+                        <p class="text-xs text-slate-400">Mall, Pool, Parking</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-slate-500"></i>
+            </div>
+            <div class="w-full bg-slate-700 rounded-full h-2 mt-4">
+                <div class="bg-emerald-500 h-2 rounded-full" style="width: 15%"></div>
+            </div>
+            <div class="flex justify-between text-xs mt-2 text-slate-400">
+                <span>Progress</span>
+                <span class="text-emerald-400 font-bold">15%</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= DETAIL VIEW ================= -->
+    <div id="detail-view" class="view-section hidden-view max-w-md mx-auto w-full px-4 pt-6 space-y-5 pb-10">
+        
+        <!-- Detail Header w/ Back Button -->
+        <div class="flex items-center space-x-3 mb-6">
+            <button onclick="closeDetail()" class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white active:scale-90 transition-all">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div>
+                <p class="text-xs text-emerald-400 font-bold uppercase tracking-widest" id="detail-subtitle">Sector Details</p>
+                <h1 class="text-2xl font-bold text-white" id="detail-title">Loading...</h1>
+            </div>
+        </div>
+
+        <!-- 1. Progress Execution Ring -->
+        <div class="glass-card rounded-2xl p-5 flex items-center justify-between">
+            <div>
+                <h2 class="text-sm font-semibold text-slate-300 mb-1">Physical Progress</h2>
+                <p class="text-xs text-slate-500 mb-3">Executed vs Planned</p>
+                <span id="detail-status" class="px-2 py-1 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    On Track
+                </span>
+            </div>
+            <div class="relative flex items-center justify-center w-24 h-24">
+                <svg class="progress-ring w-full h-full" width="100" height="100">
+                    <circle class="text-slate-700" stroke-width="8" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50"/>
+                    <circle id="detail-progress-circle" class="progress-ring__circle text-emerald-500" stroke-width="8" stroke-linecap="round" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50"/>
+                </svg>
+                <div class="absolute flex flex-col items-center justify-center">
+                    <span class="text-xl font-bold" id="detail-progress-text">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Financials: Payments & Budget -->
+        <div class="glass-card rounded-2xl p-5">
+            <h2 class="text-sm font-semibold text-slate-300 mb-4 flex items-center"><i class="fas fa-wallet mr-2 text-emerald-400"></i>Financial Status</h2>
+            
+            <!-- Payment Submitted vs Collected -->
+            <div class="space-y-4 mb-6">
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-slate-400">Payment Submitted</span>
+                        <span class="font-bold text-white" id="val-submitted">ETB 0</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2">
+                        <div class="bg-indigo-500 h-2 rounded-full w-full"></div> <!-- Always 100% of submitted -->
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-slate-400">Payment Collected</span>
+                        <span class="font-bold text-white" id="val-collected">ETB 0</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2">
+                        <div id="bar-collected" class="bg-emerald-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-1 text-right" id="val-collection-rate">0% Collection Rate</p>
+                </div>
+            </div>
+
+            <!-- Budget Required to Complete -->
+            <div class="bg-slate-900/50 rounded-xl p-4 border border-slate-700/50 flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400 mb-1">Budget Required to Complete</p>
+                    <p class="text-lg font-bold text-amber-400" id="val-budget">ETB 0</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-500">
+                    <i class="fas fa-money-bill-trend-up"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Schedule -->
+        <div class="glass-card rounded-2xl p-5">
+            <h2 class="text-sm font-semibold text-slate-300 mb-4 flex items-center"><i class="fas fa-calendar-alt mr-2 text-blue-400"></i>Project Schedule</h2>
+            <div class="flex items-center justify-between relative">
+                <!-- Line connecting dates -->
+                <div class="absolute left-1/2 top-4 bottom-4 w-px bg-slate-700 -translate-x-1/2 hidden md:block"></div>
+                
+                <div class="text-center w-1/2 pr-2 border-r border-slate-700">
+                    <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Commencement</p>
+                    <p class="text-sm font-bold text-white" id="val-start">--</p>
+                </div>
+                <div class="text-center w-1/2 pl-2">
+                    <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Expected Completion</p>
+                    <p class="text-sm font-bold text-white" id="val-end">--</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Office Reports -->
+        <div class="glass-card rounded-2xl p-5 mb-8">
+            <h2 class="text-sm font-semibold text-slate-300 mb-3 flex items-center"><i class="fas fa-folder-open mr-2 text-purple-400"></i>Office Reports</h2>
+            <ul id="reports-list" class="space-y-2">
+                <!-- Injected via JS -->
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Data Store matching Gerji FHC Requirements
+        const projectData = {
+            apartments: {
+                title: "Apartment (10 Blocks)",
+                subtitle: "Phase 1 Housing",
+                progress: 75,
+                status: "On Track",
+                statusColor: "text-emerald-400",
+                statusBg: "bg-emerald-500/20",
+                statusBorder: "border-emerald-500/30",
+                themeColor: "text-blue-500", // Ring color
+                financials: {
+                    submittedNum: 850000000,
+                    submittedText: "ETB 850M",
+                    collectedNum: 720000000,
+                    collectedText: "ETB 720M",
+                    budgetRequired: "ETB 350M"
+                },
+                schedule: { start: "12 Oct 2023", end: "30 Nov 2026" },
+                reports: [
+                    { name: "Monthly Progress Report - March", icon: "fa-file-pdf", color: "text-rose-400" },
+                    { name: "Material Quality Test - Concrete", icon: "fa-file-contract", color: "text-blue-400" },
+                    { name: "Consultant Site Inspection", icon: "fa-file-lines", color: "text-slate-300" }
+                ]
+            },
+            skyVillas: {
+                title: "Sky Villas (6 Blocks)",
+                subtitle: "Premium Residences",
+                progress: 42,
+                status: "Delayed",
+                statusColor: "text-rose-400",
+                statusBg: "bg-rose-500/20",
+                statusBorder: "border-rose-500/30",
+                themeColor: "text-amber-500",
+                financials: {
+                    submittedNum: 400000000,
+                    submittedText: "ETB 400M",
+                    collectedNum: 200000000,
+                    collectedText: "ETB 200M",
+                    budgetRequired: "ETB 580M"
+                },
+                schedule: { start: "01 Jan 2024", end: "15 Feb 2027" },
+                reports: [
+                    { name: "Delay Justification Memo", icon: "fa-file-word", color: "text-blue-500" },
+                    { name: "Structural Reinforcement Plan", icon: "fa-file-pdf", color: "text-rose-400" }
+                ]
+            },
+            amenities: {
+                title: "Amenities & Infrastructure",
+                subtitle: "Mall, Pool & Parking",
+                progress: 15,
+                status: "Starting",
+                statusColor: "text-blue-400",
+                statusBg: "bg-blue-500/20",
+                statusBorder: "border-blue-500/30",
+                themeColor: "text-emerald-500",
+                financials: {
+                    submittedNum: 50000000,
+                    submittedText: "ETB 50M",
+                    collectedNum: 50000000,
+                    collectedText: "ETB 50M",
+                    budgetRequired: "ETB 950M"
+                },
+                schedule: { start: "15 Feb 2025", end: "30 Dec 2027" },
+                reports: [
+                    { name: "Excavation Permit Approval", icon: "fa-file-circle-check", color: "text-emerald-400" },
+                    { name: "MEP Design Schematics", icon: "fa-file-pdf", color: "text-rose-400" }
+                ]
+            }
+        };
+
+        // DOM Elements
+        const mainView = document.getElementById('main-view');
+        const detailView = document.getElementById('detail-view');
+        
+        // Detail DOM Elements
+        const dTitle = document.getElementById('detail-title');
+        const dSubtitle = document.getElementById('detail-subtitle');
+        const dStatus = document.getElementById('detail-status');
+        const dProgressText = document.getElementById('detail-progress-text');
+        const dProgressCircle = document.getElementById('detail-progress-circle');
+        
+        const dValSub = document.getElementById('val-submitted');
+        const dValCol = document.getElementById('val-collected');
+        const dBarCol = document.getElementById('bar-collected');
+        const dValColRate = document.getElementById('val-collection-rate');
+        const dValBudg = document.getElementById('val-budget');
+        
+        const dValStart = document.getElementById('val-start');
+        const dValEnd = document.getElementById('val-end');
+        const dReportsList = document.getElementById('reports-list');
+
+        // SVG Setup
+        const radius = dProgressCircle.r.baseVal.value;
+        const circumference = radius * 2 * Math.PI;
+        dProgressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+        dProgressCircle.style.strokeDashoffset = circumference;
+
+        // Functions
+        function openDetail(sectorKey) {
+            const data = projectData[sectorKey];
+            if(!data) return;
+
+            // 1. Populate Text
+            dTitle.innerText = data.title;
+            dSubtitle.innerText = data.subtitle;
+            
+            dStatus.innerText = data.status;
+            dStatus.className = `px-2 py-1 rounded-md text-[10px] uppercase tracking-wider font-bold border ${data.statusBg} ${data.statusColor} ${data.statusBorder}`;
+
+            // 2. Populate Financials
+            dValSub.innerText = data.financials.submittedText;
+            dValCol.innerText = data.financials.collectedText;
+            dValBudg.innerText = data.financials.budgetRequired;
+            
+            // Calculate collection rate %
+            const collectionRate = Math.round((data.financials.collectedNum / data.financials.submittedNum) * 100);
+            dValColRate.innerText = `${collectionRate}% Collection Rate`;
+            
+            // Reset animations before showing
+            dBarCol.style.width = '0%';
+            dProgressCircle.style.strokeDashoffset = circumference;
+            dProgressText.innerText = "0%";
+
+            // 3. Populate Schedule
+            dValStart.innerText = data.schedule.start;
+            dValEnd.innerText = data.schedule.end;
+
+            // 4. Populate Reports
+            dReportsList.innerHTML = '';
+            data.reports.forEach(report => {
+                const li = document.createElement('li');
+                li.className = "flex items-center p-3 rounded-xl bg-slate-800/50 border border-slate-700/50 active:bg-slate-700 cursor-pointer transition-colors";
+                li.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg bg-slate-700 flex items-center justify-center mr-3">
+                        <i class="fas ${report.icon} ${report.color}"></i>
+                    </div>
+                    <span class="text-sm text-slate-200 flex-1 truncate">${report.name}</span>
+                    <i class="fas fa-download text-slate-500 text-xs"></i>
+                `;
+                dReportsList.appendChild(li);
+            });
+
+            // Set Theme Color for Progress Ring
+            dProgressCircle.className.baseVal = `progress-ring__circle ${data.themeColor}`;
+
+            // 5. Switch Views (Hide Main, Show Detail)
+            window.scrollTo(0,0);
+            mainView.classList.remove('active-view');
+            mainView.classList.add('hidden-view');
+            detailView.classList.remove('hidden-view');
+            detailView.classList.add('active-view');
+
+            // 6. Trigger Animations (slight delay for smooth UX)
+            setTimeout(() => {
+                // Animate Progress Ring
+                const offset = circumference - (data.progress / 100) * circumference;
+                dProgressCircle.style.strokeDashoffset = offset;
+                
+                // Number Counter Animation for %
+                let current = 0;
+                const target = data.progress;
+                const interval = setInterval(() => {
+                    if(current >= target) {
+                        clearInterval(interval);
+                        dProgressText.innerText = `${target}%`;
+                    } else {
+                        current++;
+                        dProgressText.innerText = `${current}%`;
+                    }
+                }, 15);
+
+                // Animate Payment Bar
+                dBarCol.style.width = `${collectionRate}%`;
+                
+                // Color code the collection bar
+                if(collectionRate >= 90) dBarCol.className = 'bg-emerald-500 h-2 rounded-full transition-all duration-1000';
+                else if(collectionRate >= 50) dBarCol.className = 'bg-amber-500 h-2 rounded-full transition-all duration-1000';
+                else dBarCol.className = 'bg-rose-500 h-2 rounded-full transition-all duration-1000';
+
+            }, 100);
+        }
+
+        function closeDetail() {
+            // Switch Views (Hide Detail, Show Main)
+            detailView.classList.remove('active-view');
+            detailView.classList.add('hidden-view');
+            mainView.classList.remove('hidden-view');
+            mainView.classList.add('active-view');
+        }
+    </script>
+</body>
+</html>
+
+
